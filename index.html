@@ -82,7 +82,7 @@ footer a{color:var(--green);font-weight:600;text-decoration:none}footer a:hover{
 <section class="study" id="study" aria-labelledby="studyTitle">
 <div class="detail"><h2 id="studyTitle">拆开这套衣服，看布料怎么动</h2><p id="studyInfo">含去头体模、服装、动作、碰撞数据和源码。可离线实验，导出分层网格。</p></div>
 <div class="actions">
-<a id="download" href="https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg><span id="dlLabel">下载学习包 · 174 MB</span></a>
+<a id="download" href="https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg><span id="dlLabel">下载学习包 · 179 MB</span></a>
 <button id="copyCode" type="button" aria-live="polite"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M12 4V2H2v10h2"/></svg><span id="copyLabel">复制给 Codex</span></button>
 </div>
 <details id="instructions"><summary id="showPrompt">查看指令和本地打开方法</summary><p id="localStep"></p><textarea rows="7" readonly id="promptText" spellcheck="false" aria-labelledby="showPrompt"></textarea></details>
@@ -92,8 +92,8 @@ footer a{color:var(--green);font-weight:600;text-decoration:none}footer a:hover{
 <script>
 const k=[0,1,2][['zh','en','ja'].indexOf(new URL(location.href).searchParams.get('lang')||navigator.language.slice(0,2))]??1;
 const l=['zh','en','ja'][k],nav=document.querySelectorAll('nav a')[k];
-document.getElementById('guide').textContent=['GitHub · 服装接入指南','GitHub · Garment guide','GitHub · 衣装の実装ガイド'][k]
-document.getElementById('guide').href+='/blob/main/'+['README.md','README.en.md','README.ja.md'][k]
+document.getElementById('guide').textContent=['GitHub · 使用教程','GitHub · Guide','GitHub · 使い方'][k]
+document.getElementById('guide').href+='/blob/main/'+['GUIDE.md','GUIDE.en.md','GUIDE.ja.md'][k]
 nav.setAttribute('aria-current','page');document.documentElement.lang=nav.lang;
 for(const a of document.querySelectorAll('.card'))a.setAttribute('href',a.getAttribute('href')+'?lang='+l);
 const copy=[
@@ -103,14 +103,14 @@ const copy=[
 if(k)['head','cut','c','run','r','hint','terms'].forEach((id,i)=>document.getElementById(id).textContent=copy[k-1][i]);
 
 const studyLabels=[
-['拆开这套衣服，看布料怎么动','含去头体模、服装、动作、碰撞数据和源码。可离线实验，导出分层网格。','下载学习包 · 174 MB','复制给 Codex','查看指令和本地打开方法','用 Chrome 或 Edge 打开 examples/ac03/sample/run.html，选择旁边的 data 文件夹。也可以复制下方指令给新对话。','已复制','请手动复制'],
-['Study the layers in motion','Get the headless form, clothes, motion, collisions and code. Run offline and export the layers to Blender.','Download · 174 MB','Copy for Codex','View prompt and offline steps','Open examples/ac03/sample/run.html in Chrome or Edge and select the adjacent data folder. Or paste this prompt into a new Codex session.','Copied','Copy manually'],
-['衣装の動きを層ごとに学ぶ','ボディ、衣装、動作、衝突データ、コードを同梱。オフラインで試して、レイヤーを Blender に書き出せます。','学習用 ZIP · 174 MB','Codex 用にコピー','指示文と開き方を見る','Chrome または Edge で examples/ac03/sample/run.html を開き、隣の data を選択します。新しい Codex に下の指示文を貼り付けることもできます。','コピー済み','手動でコピー']
+['拆开这套衣服，看布料怎么动','含去头体模、服装、动作、碰撞数据和源码。可离线实验，导出分层网格。','下载学习包 · 179 MB','复制给 Codex','查看指令和本地打开方法','用 Chrome 或 Edge 打开 examples/ac03/sample/run.html，选择旁边的 data 文件夹。也可以复制下方指令给新对话。','已复制','请手动复制'],
+['Study the layers in motion','Get the headless form, clothes, motion, collisions and code. Run offline and export the layers to Blender.','Download · 179 MB','Copy for Codex','View prompt and offline steps','Open examples/ac03/sample/run.html in Chrome or Edge and select the adjacent data folder. Or paste this prompt into a new Codex session.','Copied','Copy manually'],
+['衣装の動きを層ごとに学ぶ','ボディ、衣装、動作、衝突データ、コードを同梱。オフラインで試して、レイヤーを Blender に書き出せます。','学習用 ZIP · 179 MB','Codex 用にコピー','指示文と開き方を見る','Chrome または Edge で examples/ac03/sample/run.html を開き、隣の data を選択します。新しい Codex に下の指示文を貼り付けることもできます。','コピー済み','手動でコピー']
 ][k];
 const byId=id=>document.getElementById(id);
 ['studyTitle','studyInfo','dlLabel','copyLabel','showPrompt','localStep'].forEach((id,n)=>byId(id).textContent=studyLabels[n]);
 const promptBox=byId('promptText');
-promptBox.value=["在新的空目录下载并解压 ThreadFit 完整学习包\nhttps://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip\n如当前目录已有完整包，直接使用。先读根目录 AGENTS.md、examples/ac03/README.md 和 examples/ac03/sample/SAMPLE.md。\n仅使用包内去头体模和服装。检查 Node.js 24，在仓库根目录运行 node examples/ac03/replay.cjs 和 node examples/ac03/study.cjs。报告数据校验、1500 步复测、静风与侧风的三层位移。失败时保留真实报错。\n用 node examples/ac03/serve.cjs 启动本机示例，给我可打开的本地链接。说明体模如何驱动衣服、哪些层跟随姿态、哪些层参与实时解算、换自己的衣服要重做什么。区分实际测试和未验证项。不要上传示例或覆盖原工程。", "Download and extract the complete ThreadFit study kit in a fresh folder\nhttps://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip\nReuse an existing complete checkout if available. Read AGENTS.md, examples/ac03/README.en.md and examples/ac03/sample/SAMPLE.md.\nUse only the included headless form and outfit. Check Node.js 24. At the repo root run node examples/ac03/replay.cjs and node examples/ac03/study.cjs. Report data checks, the 1500-tick result and the three layer displacements in still air versus crosswind. Preserve any error.\nStart node examples/ac03/serve.cjs and give me the loopback URL. Explain the form mapping, pose-driven and simulated layers, and what a different outfit needs. Separate tested results from unverified claims. Keep assets local and preserve my project.", "新しい空のフォルダーに ThreadFit の学習用一式をダウンロードして展開してください。\nhttps://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip\n手元に完全な一式があればそれを使います。AGENTS.md、examples/ac03/README.ja.md、examples/ac03/sample/SAMPLE.md を先に読みます。\n同梱の頭部のないボディと衣装だけを使い、Node.js 24 を確認し、ルートで node examples/ac03/replay.cjs と node examples/ac03/study.cjs を実行します。データ検証、1500 ステップの結果、無風と横風での 3 層の変位を報告してください。失敗時は実際のエラーを残してください。\nnode examples/ac03/serve.cjs を起動し、ローカル URL を教えてください。ボディとの対応、姿勢に追従する層、物理計算する層、別の衣装で作り直す部分を説明してください。実測と未確認の点を分け、素材をアップロードしたり既存のプロジェクトを上書きしたりしないでください。"][k];
+promptBox.value=["请把 ThreadFit 的实时布料模拟接入我当前的项目。\nhttps://github.com/ycwdjb599-hub/ThreadFit\n先下载项目，阅读 AGENTS.md，跑通示例。\n再用我的模型和动作接入，保留原有外观，检查穿模并实测每帧耗时。\n如果还没有模型，就先启动自带的试衣间给我体验。", "Add ThreadFit real-time cloth simulation to my current project.\nhttps://github.com/ycwdjb599-hub/ThreadFit\nDownload the project, read AGENTS.md and run the example first.\nUse my model and animations. Keep the look, check clipping and measure frame time.\nIf I have no model yet, open the included fitting room for me to try.", "今のプロジェクトに ThreadFit のリアルタイム布シミュレーションを組み込んでください。\nhttps://github.com/ycwdjb599-hub/ThreadFit\nダウンロードして AGENTS.md を読み、まずサンプルを動かしてください。\n私のモデルと動作で外観を保ち、貫通と 1 フレームの処理時間を確認してください。\nモデルがまだなければ、同梱の試着室を起動してください。"][k];
 let copyReset;
 byId('copyCode').onclick=async()=>{
   clearTimeout(copyReset);
