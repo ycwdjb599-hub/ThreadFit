@@ -3,7 +3,7 @@ Create once. All Outfits must be open, owned by the calling thread, and
 remain alive during step(). No per-frame DLL loading or thread creation.
 """
 import ctypes as ct
-from pathlib import Path
+from runtime.native import library_path
 import numpy as np
 P,I=ct.c_void_p,ct.c_int
 _Publish=ct.CFUNCTYPE(I,P,I)
@@ -22,7 +22,7 @@ class Crowd:
             raise ValueError('Use different live handles')
         dll=a[0].api
         if any(o.api._handle!=dll._handle for o in a):raise ValueError('One solver version per team')
-        d=ct.CDLL(str(Path(__file__).resolve().parents[1]/'runtime/src'/('Priority.dll' if priority_pool else 'Crowd.dll')))
+        d=ct.CDLL(str(library_path('Priority' if priority_pool else 'Crowd')))
         self._dll=d
         d.fit_team_open.argtypes=[I,I,P];d.fit_team_open.restype=P
         d.fit_team_close.argtypes=[P];d.fit_team_close.restype=None

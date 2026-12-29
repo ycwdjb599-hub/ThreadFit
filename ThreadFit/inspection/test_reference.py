@@ -30,10 +30,18 @@ def verify(folder,lib="ThreadFit"):
         reject(lambda:live.reference_measure(0))
         reject(lambda:cache.reference_budget(0,[-.25]*cache.primary[0]))
         reject(lambda:cache.reference_budget(1,[.1]))
-        reject(lambda:pooled.link_workers([[0,2,1,0],[1,2,1,0],[4,1,1,1]]))
         plan=[[0,3,2,1],[3,2,1,0],[5,1,1,0]]
-        pooled.link_workers(plan);other.link_workers(plan)
-        reject(lambda:pooled.link_workers(plan))
+        has_pool=hasattr(pooled.api,'fit_pool_open')
+        if has_pool:
+            reject(lambda:pooled.link_workers([[0,2,1,0],[1,2,1,0],[4,1,1,1]]))
+            pooled.link_workers(plan);other.link_workers(plan)
+            reject(lambda:pooled.link_workers(plan))
+        else:
+            # The Windows AVX2 build must still run the parallel path.
+            assert sys.platform=='darwin', 'Expected the per-outfit worker pool'
+            try:pooled.link_workers(plan)
+            except NotImplementedError:pass
+            else:raise AssertionError('Expected an unsupported worker pool')
         reject(lambda:pooled.transition(0,[(poses[0],3)],.1))
         max_delta=0.;reacted=0
         for step in range(110):
@@ -46,7 +54,7 @@ def verify(folder,lib="ThreadFit"):
                 assert np.isfinite(distances).all() and distances.max()>0
                 cache.reference_budget(j,distances);other.reference_budget(j,distances)
             for a in (live,cache,pooled,other):a.step([1.,3.,0.])
-            assert pooled.worker_status()==other.worker_status()==1
+            assert pooled.worker_status()==other.worker_status()==int(has_pool)
             for j,x in enumerate(live.x):
                 np.testing.assert_array_equal(x,cache.x[j])
                 np.testing.assert_array_equal(pooled.x[j],other.x[j])
@@ -54,6 +62,7 @@ def verify(folder,lib="ThreadFit"):
                 max_delta=max(max_delta,float(np.linalg.norm(pooled.x[j]-x,axis=1).max()))
                 reacted=max(reacted,float(np.linalg.norm(x-poses[j],axis=1).max()))
         assert reacted>.0001 and max_delta<.05
+        if not has_pool:assert max_delta==0
         for a in (pooled,other):
             a.reset()
             a.step([0.,1.,0.])
@@ -61,7 +70,8 @@ def verify(folder,lib="ThreadFit"):
         live.reference_body(None)
         reject(lambda:live.reference_measure(0))
         cache.reference_budget(0,None)
-        print("PASS live vs cached travel, fallback, two pools",lib,"max pooled difference (m)",max_delta)
+        mode="two pools" if has_pool else "scalar fallback"
+        print("PASS live vs cached travel,",mode,lib,"max difference (m)",max_delta)
 
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as tmp:verify(Path(tmp),*sys.argv[1:])

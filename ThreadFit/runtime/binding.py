@@ -1,10 +1,11 @@
 import os,ctypes as ct
 import numpy as np
 from pathlib import Path
+from .native import library_path
 root=Path(__file__).resolve().parent
 I=ct.c_int;P=ct.c_void_p
 def library(name):
-    lib=ct.CDLL(str(root/'src'/(name+'.dll')))
+    lib=ct.CDLL(str(library_path(name)))
     for k,r,p in [('fit_open',P,[P,I,I,I,I]),('fit_nodes',I,[P,I]),('fit_parts',I,[P]),('fit_count',I,[P,I]),
         ('fit_step',I,[P,P,P,I]),('fit_pose',I,[P,I,P,I,P]),('fit_xyz',P,[P,I]),('fit_motion',P,[P,I]),
         ('fit_stats',P,[P,I]),('fit_reset',None,[P]),('fit_close',None,[P])]:
@@ -169,6 +170,8 @@ class Actor:
         """Optional private worker team. For sharing across instances use the native API."""
         self._require_fitted()
         lib=self.api
+        if not hasattr(lib,'fit_pool_open'):
+            raise NotImplementedError('Scalar build has no per-outfit worker pool')
         for key,res,args in (('fit_pool_open',P,[I,P]),('fit_pool_close',None,[P]),
                              ('fit_pool_link',I,[P,P,P,I]),('fit_pool_status',I,[P])):
             f=getattr(lib,key);f.restype=res;f.argtypes=args
@@ -183,6 +186,7 @@ class Actor:
 
     def worker_status(self):
         self._require_fitted()
+        if not hasattr(self.api,'fit_pool_status'):return 0
         f=self.api.fit_pool_status;f.argtypes=[P];f.restype=I
         return f(self.h)
 

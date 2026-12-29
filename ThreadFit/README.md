@@ -4,7 +4,7 @@
 
 **有多件衣服时先看 [独立衣件与身体的接触](docs/ORDERED.md)。** 新增三件程序生成的试衣样例、跨实例的实时支撑与最终显示复查。按内外顺序单向传递，允许脱离与滑动，外层不对内层做对等反推。`inspection/run_dress.py` 可以从头生成两组 300 步的成功与失败对照。动态裁剪使用单独的实验模块。
 
-MIT · Windows x64 · AVX2 · C++17 · Python 3.12 + NumPy · Unity C# bridge
+MIT · Windows x64 (AVX2) · [macOS arm64 (CPU)](macos/README.md) · C++17 · Python 3.12 + NumPy · Unity C# bridge
 
 **Codex 从 [AGENTS.md](AGENTS.md) 开始。** 做床单或被子直接接着读 [docs/BEDDING.md](docs/BEDDING.md)。做服装读 [docs/PORT.md](docs/PORT.md)。
 

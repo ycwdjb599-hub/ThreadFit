@@ -17,4 +17,4 @@ https://github.com/ycwdjb599-hub/ThreadFit
 如果还没有模型，就先启动自带的试衣间给我体验。
 ```
 
-[下载完整学习包 · 179 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) · [使用教程](GUIDE.md) · [局部休眠](ThreadFit/docs/LOCAL_SLEEP.md) · [服装接入](examples/ac03/README.md) · [MIT](LICENSE) · [示例素材许可](examples/ac03/sample/SAMPLE.md)
+[下载完整学习包 · 179 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) · [使用教程](GUIDE.md) · [Mac 原生 CPU](ThreadFit/macos/README.md) · [局部休眠](ThreadFit/docs/LOCAL_SLEEP.md) · [服装接入](examples/ac03/README.md) · [MIT](LICENSE) · [示例素材许可](examples/ac03/sample/SAMPLE.md)

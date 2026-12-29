@@ -17,4 +17,4 @@ https://github.com/ycwdjb599-hub/ThreadFit
 モデルがまだなければ、同梱の試着室を起動してください。
 ```
 
-[学習用一式をダウンロード · 179 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) · [使い方](GUIDE.ja.md) · [部分スリープ](ThreadFit/docs/LOCAL_SLEEP.ja.md) · [衣装の実装](examples/ac03/README.ja.md) · [MIT](LICENSE) · [サンプル素材の利用条件](examples/ac03/sample/SAMPLE.md)
+[学習用一式をダウンロード · 179 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) · [使い方](GUIDE.ja.md) · [Apple Silicon CPU](ThreadFit/macos/README.md) · [部分スリープ](ThreadFit/docs/LOCAL_SLEEP.ja.md) · [衣装の実装](examples/ac03/README.ja.md) · [MIT](LICENSE) · [サンプル素材の利用条件](examples/ac03/sample/SAMPLE.md)

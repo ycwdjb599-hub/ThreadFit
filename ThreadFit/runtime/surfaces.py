@@ -1,6 +1,6 @@
 """Explicit post-fit contact between two *ordered* display or proxy meshes."""
 import ctypes as c
-from pathlib import Path
+from .native import library_path
 import numpy as np
 
 P=c.c_void_p
@@ -27,7 +27,7 @@ class LayerPair:
     def __init__(self,inner,inner_tri,outer,outer_tri,name='ThreadFit'):
         self.h=None
         a,b=faces(inner_tri,inner),faces(outer_tri,outer)
-        lib=self.lib=c.CDLL(str(Path(__file__).parent/'src'/(str(name)+'.dll')))
+        lib=self.lib=c.CDLL(str(library_path(name)))
         lib.fit_surface_open.argtypes=[I,P,I,I,P,I];lib.fit_surface_open.restype=P
         lib.fit_surface_close.argtypes=[P];lib.fit_surface_close.restype=None
         lib.fit_surface_project.argtypes=[P,P,I,P,I,P,P,P,F,F,F,I,I,P,P]

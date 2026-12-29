@@ -9,3 +9,4 @@ __pycache__/
 *.bytes
 build/
 .venv/
+*.dylib

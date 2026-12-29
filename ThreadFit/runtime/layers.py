@@ -3,7 +3,7 @@ All panels share a metre coordinate system. Directional contact is local to
 each declared search band. Use an independent intersection test on all meshes.
 """
 import ctypes as c
-from pathlib import Path
+from .native import library_path
 from operator import index
 import numpy as np
 from .surfaces import P,I,F,faces,xyz
@@ -28,7 +28,7 @@ class Layers:
         self.h=None
         n=integer(count)
         if not 2<=n<=128:raise ValueError('Declare 2 to 128 ordered panels')
-        lib=self.lib=c.CDLL(str(Path(__file__).parent/'src'/(str(name)+'.dll')))
+        lib=self.lib=c.CDLL(str(library_path(name)))
         for method,ret,args in (
             ('open',P,[I]),('close',None,[P]),
             ('panel',I,[P,I,I,P,I,F,P,P]),('contact',I,[P,I,I,F,F]),
