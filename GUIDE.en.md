@@ -34,7 +34,7 @@ Open the extracted [cut.html](cut.html) offline in a browser with WebGL 2 and We
 2. Select Cut and drag from outside one edge across the other. Repeat through the hanging piece. Cutting follows the path directly. Grab only pulls.
 3. Try **Watch a slow-motion cut**. Turn on the physics mesh, press Space to pause and period to advance one step. Right-drag to orbit, scroll to zoom, press R to rehang.
 4. Switch between nine presets for gauze, silk, cotton, hemp, denim, winter wear, a sheet and two quilts. Changing material preserves cuts. Reset before comparing fabrics with the same wind.
-5. Gold lines mark cloth edges. Standard contact takes five substeps, fine contact takes twelve and costs more with many pieces. Resting pieces can wake. The mesh validator may reject extremely short or difficult cuts.
+5. Gold lines mark cloth edges. Standard contact takes five substeps; fine contact takes twelve and costs more with many pieces. Resting pieces can wake. The mesh validator may reject extremely short or difficult cuts.
 
 ## Reuse
 
